@@ -1,0 +1,45 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Distributed Task Scheduler – Runtime Configuration
+# ─────────────────────────────────────────────────────────────────────────────
+
+server:
+  host: "0.0.0.0"
+  port: 8080
+
+# NOTE: redis and postgres settings below are parsed and validated but not
+# yet used.  The current implementation uses in-memory storage.  These
+# sections are here so the config is ready when the backends are added.
+
+redis:
+  host: "localhost"
+  port: 6379
+
+postgres:
+  host: "localhost"
+  port: 5432
+  dbname: "scheduler"
+  user: "scheduler"
+  password: "scheduler_pass"
+
+scheduler:
+  poll_interval_ms: 100
+  recovery_sweep_interval_s: 30
+  recovery_grace_period_s: 10
+  sequence_overflow_limit: 90000000000000   # 9 * 10^13
+
+worker:
+  pool_size: 4
+  lease_ttl_s: 60
+  lease_renew_interval_s: 15
+  heartbeat_interval_s: 5
+  heartbeat_ttl_s: 15
+
+task:
+  default_priority: 5
+  max_retries: 3
+
+logging:
+  level: "info"             # trace, debug, info, warn, error, critical
+  file: "logs/scheduler.log"
+  max_size_mb: 50
+  max_files: 5
